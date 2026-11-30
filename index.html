@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b14">
+  <title>YUDA JAPANESE</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="background-glow"></div>
+
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">日</span>
+      <div>
+        <h2>YUDA JAPANESE</h2>
+        <small>JAPANESE LEARNING PLATFORM</small>
+      </div>
+    </div>
+
+    <button class="menu-button" id="menuButton">☰</button>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-title">MENU UTAMA</div>
+
+    <button class="nav active" data-page="dashboard">⌂ Dashboard</button>
+    <button class="nav" data-page="hiragana">あ Hiragana</button>
+    <button class="nav" data-page="katakana">ア Katakana</button>
+    <button class="nav" data-page="kanji">漢 Kanji</button>
+    <button class="nav" data-page="vocabulary">文 Kosakata</button>
+    <button class="nav" data-page="materials">▤ Materi</button>
+    <button class="nav" data-page="quiz">✎ Kuis</button>
+    <button class="nav" data-page="ai">✦ YUDA AI</button>
+
+    <div class="sidebar-footer">
+      <span>日本語を学ぼう!</span>
+      <p>Belajar sedikit setiap hari.</p>
+      <small>VERSION 1.0</small>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <section class="page active" id="dashboard">
+
+      <div class="hero">
+        <div class="hero-content">
+          <span class="tag">WELCOME TO YUDA JAPANESE</span>
+
+          <h1>
+            Belajar Bahasa Jepang
+            <span>Mulai Dari Nol.</span>
+          </h1>
+
+          <p>
+            Pelajari bahasa Jepang dengan mudah,
+            interaktif, dan menyenangkan.
+          </p>
+
+          <button class="primary-button" data-go="hiragana">
+            Mulai Belajar →
+          </button>
+        </div>
+
+        <div class="hero-japan">日本</div>
+      </div>
+
+      <h2 class="section-title">MENU PEMBELAJARAN</h2>
+
+      <div class="feature-grid">
+
+        <div class="feature-card" data-go="hiragana">
+          <div class="feature-icon">あ</div>
+          <h3>Hiragana</h3>
+          <p>Belajar huruf dasar Jepang.</p>
+        </div>
+
+        <div class="feature-card" data-go="katakana">
+          <div class="feature-icon">ア</div>
+          <h3>Katakana</h3>
+          <p>Belajar huruf serapan asing.</p>
+        </div>
+
+        <div class="feature-card" data-go="kanji">
+          <div class="feature-icon">漢</div>
+          <h3>Kanji</h3>
+          <p>Belajar karakter Jepang.</p>
+        </div>
+
+        <div class="feature-card" data-go="vocabulary">
+          <div class="feature-icon">文</div>
+          <h3>Kosakata</h3>
+          <p>Tambah kosakata baru.</p>
+        </div>
+
+        <div class="feature-card" data-go="materials">
+          <div class="feature-icon">書</div>
+          <h3>Materi</h3>
+          <p>Belajar tata bahasa.</p>
+        </div>
+
+        <div class="feature-card" data-go="quiz">
+          <div class="feature-icon">✎</div>
+          <h3>Kuis</h3>
+          <p>Uji kemampuanmu.</p>
+        </div>
+
+      </div>
+
+      <div class="ai-banner" data-go="ai">
+        <div>
+          <span class="tag">AI LEARNING ASSISTANT</span>
+          <h2>Belajar Bersama YUDA AI</h2>
+          <p>Tanyakan apa saja tentang bahasa Jepang.</p>
+        </div>
+        <div class="ai-icon">✦</div>
+      </div>
+
+    </section>
+
+    <section class="page" id="hiragana">
+      <div class="page-heading">
+        <span class="tag">JAPANESE ALPHABET</span>
+        <h1>Hiragana あ</h1>
+        <p>Pelajari 46 huruf dasar Hiragana.</p>
+      </div>
+      <div class="alphabet-grid" id="hiraganaGrid"></div>
+    </section>
+
+    <section class="page" id="katakana">
+      <div class="page-heading">
+        <span class="tag">JAPANESE ALPHABET</span>
+        <h1>Katakana ア</h1>
+        <p>Pelajari 46 huruf dasar Katakana.</p>
+      </div>
+      <div class="alphabet-grid" id="katakanaGrid"></div>
+    </section>
+
+    <section class="page" id="kanji">
+      <div class="page-heading">
+        <span class="tag">JAPANESE WRITING</span>
+        <h1>Kanji 漢</h1>
+        <p>Pelajari Kanji dasar.</p>
+      </div>
+      <div class="feature-grid" id="kanjiGrid"></div>
+    </section>
+
+    <section class="page" id="vocabulary">
+      <div class="page-heading">
+        <span class="tag">JAPANESE WORDS</span>
+        <h1>Kosakata 文</h1>
+        <p>Pelajari kata bahasa Jepang.</p>
+      </div>
+      <input id="vocabSearch" class="search-input" placeholder="Cari kosakata...">
+      <div id="vocabList" class="vocab-list"></div>
+    </section>
+
+    <section class="page" id="materials">
+      <div class="page-heading">
+        <span class="tag">LEARNING MATERIALS</span>
+        <h1>Materi Belajar 書</h1>
+        <p>Materi bahasa Jepang untuk pemula.</p>
+      </div>
+      <div id="materialList" class="material-list"></div>
+    </section>
+
+    <section class="page" id="quiz">
+      <div class="page-heading">
+        <span class="tag">TEST YOUR KNOWLEDGE</span>
+        <h1>Kuis Bahasa Jepang</h1>
+        <p>Uji pengetahuanmu.</p>
+      </div>
+      <div class="quiz-box" id="quizBox">
+        <div id="quizNumber"></div>
+        <h2 id="quizQuestion"></h2>
+        <div id="quizOptions" class="quiz-options"></div>
+        <p id="quizFeedback"></p>
+        <button id="nextQuiz" class="primary-button">Selanjutnya →</button>
+      </div>
+    </section>
+
+    <section class="page" id="ai">
+      <div class="page-heading">
+        <span class="tag">ARTIFICIAL INTELLIGENCE</span>
+        <h1>YUDA AI ✦</h1>
+        <p>Asisten belajar bahasa Jepang.</p>
+      </div>
+
+      <div class="chat-container">
+        <div class="chat-header">
+          <div class="ai-avatar">✦</div>
+          <div>
+            <strong>YUDA AI</strong>
+            <small>Japanese Learning Assistant</small>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+          <div class="message ai-message">
+            Konnichiwa! 👋 Saya YUDA AI.
+            Ayo belajar bahasa Jepang bersama!
+          </div>
+        </div>
+
+        <div class="chat-input-area">
+          <input id="chatInput" placeholder="Tanyakan sesuatu...">
+          <button id="sendChat">➤</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
