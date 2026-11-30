@@ -14,33 +14,17 @@ export default {
           return Response.json({ error: "Pesan kosong atau terlalu panjang." }, { status: 400 });
         }
 
-        const res = await fetch("https://api.openai.com/v1/chat/completions", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${env.OPENAI_API_KEY}`
-          },
-          body: JSON.stringify({
-            model: "gpt-4o-mini",
-            messages: [
-              { role: "system", content: SYSTEM_PROMPT },
-              { role: "user", content: message }
-            ]
-          })
+        const result = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+          messages: [
+            { role: "system", content: SYSTEM_PROMPT },
+            { role: "user", content: message }
+          ],
+          max_tokens: 400
         });
 
-        const data = await res.json();
-
-        if (!res.ok) {
-          return Response.json(
-            { error: data.error?.message || "OpenAI error." },
-            { status: 502 }
-          );
-        }
-
-        return Response.json({ answer: data.choices[0].message.content });
+        return Response.json({ answer: result.response || "AI tidak memberikan jawaban." });
       } catch (e) {
-        return Response.json({ error: "Server error." }, { status: 500 });
+        return Response.json({ error: "AI error: " + e.message }, { status: 500 });
       }
     }
 
