@@ -11,10 +11,12 @@ export default {
         const { message } = await request.json();
 
         if (!message || message.length > 1000) {
-          return Response.json({ error: "Pesan kosong atau terlalu panjang." }, { status: 400 });
+          return Response.json({
+  answer: result.response || result.choices?.[0]?.message?.content || "AI tidak memberikan jawaban."
+});
         }
 
-        const result = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+        const result = await env.AI.run("@cf/meta/llama-3.1-8b-instruct-fast", {
           messages: [
             { role: "system", content: SYSTEM_PROMPT },
             { role: "user", content: message }
