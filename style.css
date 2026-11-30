@@ -743,3 +743,4 @@ button {
     height: 65vh;
   }
 }
+#chatbox { display: none !important; }
