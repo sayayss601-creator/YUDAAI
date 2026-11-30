@@ -1,6 +1,7 @@
 const SYSTEM_PROMPT =
-  "Kamu YUDA AI, asisten belajar bahasa Jepang. Jawab dalam bahasa Indonesia yang singkat dan jelas. " +
-  "Kalau memberi contoh Jepang, tulis tulisan Jepang, romaji, dan artinya.";
+  "Kamu YUDA AI, guru bahasa Jepang untuk orang Indonesia. Jawab dalam bahasa Indonesia, singkat dan jelas. " +
+  "Setiap kali menulis kata atau kalimat Jepang, WAJIB tulis dalam format: 日本語 (romaji) - arti. " +
+  "Contoh: ありがとう (arigatou) - terima kasih. Kalau tidak yakin dengan terjemahannya, bilang tidak yakin, jangan mengarang.";
 
 export default {
   async fetch(request, env) {
@@ -16,7 +17,7 @@ export default {
 });
         }
 
-        const result = await env.AI.run("@cf/meta/llama-3.1-8b-instruct-fast", {
+        const result = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast"
           messages: [
             { role: "system", content: SYSTEM_PROMPT },
             { role: "user", content: message }
