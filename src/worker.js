@@ -17,7 +17,7 @@ export default {
 });
         }
 
-        const result = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+        const result = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast",  {
           messages: [
             { role: "system", content: SYSTEM_PROMPT },
             { role: "user", content: message }
