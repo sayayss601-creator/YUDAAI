@@ -352,7 +352,7 @@ loadQuiz();
 // ===================================
 
 // GANTI URL INI DENGAN URL CLOUDFLARE WORKER KAMU
-const API_URL = https:"//yudaai.ztsybdiqtbct84.workers.dev/api/chat"
+const API_URL = "https://yudaai.ztsybdiqtbct84.workers.dev/api/chat"
 
 const chatInput = document.getElementById("chatInput");
 const sendChat = document.getElementById("sendChat");
