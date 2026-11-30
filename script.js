@@ -181,15 +181,55 @@ function showVocabulary(search = "") {
         </div>
         <span>${item[2]}</span>
       </div>
-    `).join("") || "<p>Kosakata tidak ditemukan.</p>";
+    `).join("");
+
+  return list.length;
 }
 
 showVocabulary();
 
-document.getElementById("vocabSearch").addEventListener("input", e => {
-  showVocabulary(e.target.value);
-});
+let vocabTimer;
+let vocabRequest = 0;
 
+async function askAIVocab(q) {
+  const id = ++vocabRequest;
+  const box = document.getElementById("vocabList");
+
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: `Beri kosakata bahasa Jepang untuk "${q}". Format: 日本語 (romaji) - arti. Tambahkan 1 contoh kalimat singkat.`
+      })
+    });
+    const data = await res.json();
+    if (id !== vocabRequest) return;
+    if (!res.ok) throw new Error(data.error || "Koneksi AI gagal.");
+
+    box.innerHTML = '<div class="vocab-item"><div></div></div>';
+    const target = box.querySelector("div div");
+    target.style.whiteSpace = "pre-wrap";
+    target.textContent = data.answer || "AI tidak memberikan jawaban.";
+  } catch (err) {
+    if (id !== vocabRequest) return;
+    box.textContent = "Gagal mencari: " + err.message;
+  }
+}
+
+document.getElementById("vocabSearch").addEventListener("input", e => {
+  const q = e.target.value.trim();
+  clearTimeout(vocabTimer);
+  vocabRequest++;
+
+  const found = showVocabulary(q);
+
+  if (q && found === 0) {
+    document.getElementById("vocabList").textContent =
+      `Mencari "${q}" dengan YUDA AI...`;
+    vocabTimer = setTimeout(() => askAIVocab(q), 700);
+  }
+});
 // MATERIALS
 
 const materials = [
