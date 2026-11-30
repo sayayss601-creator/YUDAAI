@@ -462,3 +462,40 @@ sendChat.addEventListener("click", sendMessage);
 chatInput.addEventListener("keydown", event => {
   if (event.key === "Enter") sendMessage();
 });
+// ===================================
+// SUARA - BACA TULISAN JEPANG
+// ===================================
+
+function speakJapanese(text) {
+  if (!("speechSynthesis" in window)) {
+    alert("Browser kamu belum mendukung suara.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "ja-JP";
+  utter.rate = 0.8;
+
+  const voice = window.speechSynthesis.getVoices().find(v =>
+    v.lang.replace("_", "-").toLowerCase().startsWith("ja")
+  );
+  if (voice) utter.voice = voice;
+
+  window.speechSynthesis.speak(utter);
+}
+
+document.addEventListener("click", e => {
+  const el = e.target.closest(
+    ".letter-card, .vocab-item, #kanjiGrid .feature-card, .message"
+  );
+  if (!el) return;
+
+  const parts = el.textContent.match(
+    /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff、。！？]+/g
+  );
+  if (!parts) return;
+
+  speakJapanese(parts.join(" "));
+});
